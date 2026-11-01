@@ -416,16 +416,6 @@
 </div>
 
 <div class="container">
-<div class="atria-import no-print" id="atriaImport">
-  <div class="atria-import-title">Fill this form from a saved PDF</div>
-  <div class="atria-import-hint">Upload a PDF this template produced and every field comes back. The file is read in your browser and is never uploaded anywhere.</div>
-  <div class="atria-drop" id="atriaDrop">
-    <input type="file" id="atriaFile" accept="application/pdf,.pdf" hidden />
-    <button type="button" class="atria-btn" id="atriaPick">Choose PDF</button>
-    <span class="atria-drop-hint">or drop it here</span>
-  </div>
-  <div class="atria-status" id="atriaStatus"></div>
-</div>
 
 
   <div class="meta-row">
@@ -1202,7 +1192,24 @@ function readCsvFile(file, handler) {
     };
     reader.readAsText(file);
   } else if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
-    extractTextFromPDF(file, function(text) { handler(text); });
+    /* a PDF this page saved carries its own readings; anything else is read
+       as text, the way it always was */
+    /* reading a PDF runs on this thread and takes a few seconds on a long
+       record, so the box says what it is doing */
+    var box = document.getElementById('csvDropVitals');
+    var boxHTML = box ? box.innerHTML : null;
+    if (box) { box.textContent = 'Reading ' + file.name + '\u2026'; }
+    var done = function() { if (box && boxHTML !== null) { box.innerHTML = boxHTML; } };
+    var asText = function() { done(); extractTextFromPDF(file, function(text) { handler(text); }); };
+    if (typeof window.atriaPdfText !== 'function') { asText(); return; }
+    window.atriaPdfText(file).then(function(text) {
+      var carried = window.atriaReadData(text);
+      if (!carried) { asText(); return; }
+      var n = window.atriaApply(carried);
+      if (n === null) { asText(); return; }
+      done();
+      alert('Restored ' + rows.length + ' reading' + (rows.length !== 1 ? 's' : '') + ' from this PDF.');
+    }).catch(asText);
   } else {
     var reader = new FileReader();
     reader.onload = function(e) { handler(e.target.result); };
