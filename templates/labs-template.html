@@ -577,7 +577,16 @@ var PANELS = [
       { key: 'hct',    label: 'Hematocrit',   unit: 'L/L',     range: [0.36, 0.48], chartMin: 0.25, chartMax: 0.55, dec: 2 },
       { key: 'wbc',    label: 'WBC',          unit: '×10⁹/L',  range: [4.0, 11.0], chartMin: 2,   chartMax: 16,  dec: 1 },
       { key: 'plt',    label: 'Platelets',    unit: '×10⁹/L',  range: [150, 400], chartMin: 50,  chartMax: 600, dec: 0 },
-      { key: 'rbc',    label: 'RBC',          unit: '×10¹²/L', range: [4.0, 5.5], chartMin: 3,   chartMax: 7,   dec: 2 }
+      { key: 'rbc',    label: 'RBC',          unit: '×10¹²/L', range: [4.0, 5.5], chartMin: 3,   chartMax: 7,   dec: 2 },
+      { key: 'mcv',    label: 'MCV',          unit: 'fL',      range: [80, 100],  chartMin: 60,  chartMax: 120, dec: 0 },
+      { key: 'mch',    label: 'MCH',          unit: 'pg',      range: [27, 32],   chartMin: 20,  chartMax: 40,  dec: 1 },
+      { key: 'mchc',   label: 'MCHC',         unit: 'g/L',     range: [320, 360], chartMin: 280, chartMax: 400, dec: 0 },
+      { key: 'rdw',    label: 'RDW',          unit: '%',       range: [11.5, 14.5], chartMin: 9, chartMax: 22,  dec: 1 },
+      { key: 'neut',   label: 'Neutrophils',  unit: '×10⁹/L',  range: [2.0, 7.5], chartMin: 0,   chartMax: 12,  dec: 1 },
+      { key: 'lymph',  label: 'Lymphocytes',  unit: '×10⁹/L',  range: [1.0, 4.0], chartMin: 0,   chartMax: 6,   dec: 1 },
+      { key: 'mono',   label: 'Monocytes',    unit: '×10⁹/L',  range: [0.2, 1.0], chartMin: 0,   chartMax: 2,   dec: 1 },
+      { key: 'eos',    label: 'Eosinophils',  unit: '×10⁹/L',  range: [0.0, 0.5], chartMin: 0,   chartMax: 1.5, dec: 1 },
+      { key: 'baso',   label: 'Basophils',    unit: '×10⁹/L',  range: [0.0, 0.1], chartMin: 0,   chartMax: 0.5, dec: 1 }
     ]
   },
   {
@@ -592,6 +601,7 @@ var PANELS = [
       { key: 'urea',   label: 'Urea',         unit: 'mmol/L',  range: [3.0, 9.2], chartMin: 1,   chartMax: 15,  dec: 1 },
       { key: 'cr',     label: 'Creatinine',   unit: 'μmol/L',  range: [62, 106],  chartMin: 40,  chartMax: 200, dec: 0 },
       { key: 'egfr',   label: 'eGFR',         unit: 'mL/min/1.73m²', range: [60, 120], chartMin: 0, chartMax: 120, dec: 0 },
+      { key: 'cysc',   label: 'Cystatin C',   unit: 'mg/L',    range: [0.6, 1.0], chartMin: 0.3, chartMax: 3.0, dec: 2 },
       { key: 'ca',     label: 'Calcium',      unit: 'mmol/L',  range: [2.10, 2.55], chartMin: 1.8, chartMax: 3.0, dec: 2 },
       { key: 'mg',     label: 'Magnesium',    unit: 'mmol/L',  range: [0.70, 1.05], chartMin: 0.4, chartMax: 1.4, dec: 2 },
       { key: 'phos',   label: 'Phosphorus',   unit: 'mmol/L',  range: [0.81, 1.45], chartMin: 0.5, chartMax: 2.0, dec: 2 },
@@ -623,7 +633,8 @@ var PANELS = [
       { key: 'tp',     label: 'Total Protein', unit: 'g/L',    range: [60, 80],   chartMin: 40, chartMax: 100, dec: 0 },
       { key: 'ggt',    label: 'GGT Plasma',   unit: 'U/L',     range: [5, 65],    chartMin: 0, chartMax: 150, dec: 0 },
       { key: 'glob',   label: 'Globulins',    unit: 'g/L',     range: [20, 35],   chartMin: 10, chartMax: 50, dec: 0 },
-      { key: 'lipase', label: 'Lipase',       unit: 'U/L',     range: [0, 160],   chartMin: 0,  chartMax: 300, dec: 0 }
+      { key: 'lipase', label: 'Lipase',       unit: 'U/L',     range: [0, 160],   chartMin: 0,  chartMax: 300, dec: 0 },
+      { key: 'nh3',    label: 'Ammonia',      unit: 'μmol/L',  range: [11, 35],   chartMin: 0,  chartMax: 100, dec: 0 }
     ]
   },
   {
@@ -637,7 +648,8 @@ var PANELS = [
       { key: 'nonhdl', label: 'Non-HDL',           unit: 'mmol/L', range: [0, 4.2], chartMin: 1, chartMax: 7, dec: 1 },
       { key: 'tchdl', label: 'Total Chol/HDL Ratio', unit: '', range: [0, 5.0], chartMin: 0, chartMax: 8, dec: 1 },
       { key: 'apob',  label: 'Apo B',             unit: 'g/L',    range: [0, 1.2], chartMin: 0, chartMax: 2, dec: 2 },
-      { key: 'apoa1', label: 'Apo A1',            unit: 'g/L',    range: [1.1, 2.1], chartMin: 0.5, chartMax: 3, dec: 2 }
+      { key: 'apoa1', label: 'Apo A1',            unit: 'g/L',    range: [1.1, 2.1], chartMin: 0.5, chartMax: 3, dec: 2 },
+      { key: 'lpa',   label: 'Lipoprotein(a)',    unit: 'nmol/L', range: [0, 75],   chartMin: 0, chartMax: 300, dec: 0 }
     ]
   },
   {
@@ -646,7 +658,10 @@ var PANELS = [
     tests: [
       { key: 'a1c',    label: 'HbA1c',          unit: '%',      range: [4.0, 6.0], chartMin: 4, chartMax: 12, dec: 1 },
       { key: 'fglu',   label: 'Fasting Glucose', unit: 'mmol/L', range: [3.9, 5.6], chartMin: 3, chartMax: 12, dec: 1 },
-      { key: 'rglu',   label: 'Random Glucose',  unit: 'mmol/L', range: [3.9, 7.8], chartMin: 3, chartMax: 15, dec: 1 }
+      { key: 'rglu',   label: 'Random Glucose',  unit: 'mmol/L', range: [3.9, 7.8], chartMin: 3, chartMax: 15, dec: 1 },
+      { key: 'insulin', label: 'Insulin',        unit: 'pmol/L', range: [18, 173],  chartMin: 0, chartMax: 400, dec: 0 },
+      { key: 'homair', label: 'HOMA-IR',         unit: '',       range: [0, 2.5],   chartMin: 0, chartMax: 8,  dec: 1 },
+      { key: 'cpep',   label: 'C-Peptide',       unit: 'pmol/L', range: [370, 1470], chartMin: 0, chartMax: 3000, dec: 0 }
     ]
   },
   {
@@ -656,7 +671,9 @@ var PANELS = [
       { key: 'tsh',    label: 'TSH',          unit: 'mIU/L',   range: [0.32, 4.0], chartMin: 0, chartMax: 8, dec: 2 },
       { key: 'ft4',    label: 'Free T4',      unit: 'pmol/L',  range: [10, 25],    chartMin: 5, chartMax: 35, dec: 1 },
       { key: 'ft3',    label: 'Free T3',      unit: 'pmol/L',  range: [3.5, 6.5],  chartMin: 2, chartMax: 9, dec: 1 },
-      { key: 'biotst', label: 'Bioavailable Testosterone', unit: 'nmol/L', range: [3.6, 11.2], chartMin: 0, chartMax: 20, dec: 1 }
+      { key: 'biotst', label: 'Bioavailable Testosterone', unit: 'nmol/L', range: [3.6, 11.2], chartMin: 0, chartMax: 20, dec: 1 },
+      { key: 'cort',   label: 'Cortisol (AM)', unit: 'nmol/L',  range: [140, 690], chartMin: 0, chartMax: 1000, dec: 0 },
+      { key: 'pth',    label: 'PTH',          unit: 'pmol/L',  range: [1.6, 6.9], chartMin: 0, chartMax: 20, dec: 1 }
     ]
   },
   {
@@ -676,7 +693,8 @@ var PANELS = [
     tests: [
       { key: 'b12',    label: 'Vitamin B12',  unit: 'pmol/L',  range: [156, 672], chartMin: 100, chartMax: 800, dec: 0 },
       { key: 'vitd',   label: 'Vitamin D',    unit: 'nmol/L',  range: [75, 250],  chartMin: 25,  chartMax: 300, dec: 0 },
-      { key: 'fol',    label: 'Folate',       unit: 'nmol/L',  range: [10, 45],   chartMin: 3,   chartMax: 60, dec: 0 }
+      { key: 'fol',    label: 'Folate',       unit: 'nmol/L',  range: [10, 45],   chartMin: 3,   chartMax: 60, dec: 0 },
+      { key: 'zinc',   label: 'Zinc',         unit: 'μmol/L',  range: [11, 18],   chartMin: 5,   chartMax: 30, dec: 1 }
     ]
   },
   {
@@ -706,7 +724,8 @@ var PANELS = [
     tests: [
       { key: 'crp',    label: 'CRP',          unit: 'mg/L',    range: [0, 5],     chartMin: 0, chartMax: 30, dec: 1 },
       { key: 'esr',    label: 'ESR',          unit: 'mm/hr',   range: [0, 20],    chartMin: 0, chartMax: 50, dec: 0 },
-      { key: 'hscrp',  label: 'hs-CRP Plasma', unit: 'mg/L',   range: [0, 3.0],   chartMin: 0, chartMax: 15, dec: 1 }
+      { key: 'hscrp',  label: 'hs-CRP Plasma', unit: 'mg/L',   range: [0, 3.0],   chartMin: 0, chartMax: 15, dec: 1 },
+      { key: 'pct',    label: 'Procalcitonin', unit: 'μg/L',   range: [0, 0.10],  chartMin: 0, chartMax: 2,  dec: 2 }
     ]
   },
   {
@@ -717,6 +736,7 @@ var PANELS = [
       { key: 'uph',     label: 'pH',               unit: '',       range: [4.5, 8.0],     chartMin: 4,     chartMax: 9,     dec: 1 },
       { key: 'uprot',   label: 'Protein',          unit: 'g/L',    range: [0, 0.15],      chartMin: 0,     chartMax: 1,     dec: 2 },
       { key: 'acr',     label: 'Albumin/Creatinine ratio (ACR)', unit: 'mg/g', range: [0, 30], chartMin: 0, chartMax: 300, dec: 0 },
+      { key: 'acrmmol', label: 'ACR (mg/mmol)',    unit: 'mg/mmol', range: [0, 3.0],     chartMin: 0,     chartMax: 30,    dec: 1 },
       { key: 'uglu',    label: 'Glucose',          unit: 'mmol/L', range: [0, 0.8],       chartMin: 0,     chartMax: 5,     dec: 1 },
       { key: 'uket',    label: 'Ketones',          unit: 'mmol/L', range: [0, 0.5],       chartMin: 0,     chartMax: 4,     dec: 1 },
       { key: 'ublood',  label: 'Blood (RBC count)', unit: '/hpf', range: [0, 3],         chartMin: 0,     chartMax: 30,    dec: 0 },
@@ -1403,9 +1423,34 @@ function clearAllData() {
   renderAll();
 }
 
+// HOMA-IR — calculated automatically from same-day fasting glucose and insulin
+// HOMA-IR = glucose (mmol/L) × insulin (μU/mL) ÷ 22.5, with insulin μU/mL = pmol/L ÷ 6
+// A HOMA-IR typed in by hand for a date is kept and never overwritten.
+// =====================================================
+function syncHomaIR() {
+  results = results.filter(function(r) { return !(r.testKey === 'homair' && r.auto); });
+  var glu = {}, ins = {}, manual = {};
+  results.forEach(function(r) {
+    var d = dateKey(r), v = parseFloat(r.value);
+    if (r.testKey === 'homair') manual[d] = true;
+    if (isNaN(v)) return;
+    if (r.testKey === 'fglu') glu[d] = v;
+    if (r.testKey === 'insulin') ins[d] = v;
+  });
+  Object.keys(ins).forEach(function(d) {
+    if (manual[d] || !(d in glu) || d.charAt(0) === '￿') return;
+    var homa = glu[d] * (ins[d] / 6) / 22.5;
+    results.push({
+      date: d, testKey: 'homair', value: Math.round(homa * 10) / 10, auto: true,
+      notes: 'Auto-calculated from fasting glucose ' + glu[d] + ' mmol/L and insulin ' + ins[d] + ' pmol/L'
+    });
+  });
+}
+
 // MAIN
 // =====================================================
 function renderAll() {
+  syncHomaIR();
   renderPanels();
   requestAnimationFrame(drawSwabTimeline);
 }
